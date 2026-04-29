@@ -1,0 +1,610 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o",
+          "cachedResultName": "GPT-4O"
+        },
+        "text": "describe the image extremely comprehensively. don't leave anything behind ",
+        "inputType": "base64",
+        "options": {}
+      },
+      "id": "8c6ef9ae-7a35-4101-a487-56bfc0a893c3",
+      "name": "Describe ad selected",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        16,
+        384
+      ],
+      "typeVersion": 2,
+      "credentials": {
+        "openAiApi": {
+          "id": "vIpoPGRZP9Cj3XMB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5",
+          "cachedResultName": "GPT-5"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a helpful, intelligent prompt rewriting assistant. You help rewrite prompts"
+            },
+            {
+              "content": "=You are tasked with generating {{ $json.number_ads }} image description variants for ad creatives based on a specific creative methodology.\n\nINPUT PARAMETERS:\n- Company Name: {{ $json.company_name }}\n- Number of Ads to Generate: {{ $json.number_ads }}\n- Creative Recipe: {{ $json.ad_creative_recipe }}\n- User Instructions: {{ $json.user_comments }}\n- Copy writting inspiration: {{ $json['Provide an example of copy writting for inspiration'] }}\n\nORIGINAL IMAGE DESCRIPTION:\n{{ $json.image_description }}\n\nCREATIVE METHODOLOGY GUIDE:\n\n**IF \"The metaphor bake\" is selected:**\n- Turn the key message into a visual metaphor or analogy\n- Use figurative imagery (objects, scenes, symbols, idioms, cultural references)\n- The visual should communicate the message clearly without needing extra copy\n- Make it instantly understandable and human, not overly conceptual\n- Ensure the product/brand connects logically back to the metaphor\n- Examples: Running after money on a fishing rod (chasing gains), board game representing guesswork\n\n**IF \"The pointer platter\" is selected:**\n- Show the product UI or mockup clearly\n- Feature 3-4 visual pointers/callouts highlighting key features or capabilities\n- Keep labels short (1-3 words) and position them around the UI with arrows or pills\n- Make the value proposition unmissable at a glance\n- Ensure all text elements stay readable and not cluttered\n- Focus on product education and clarity\n\n**IF \"The comparison combo\" is selected:**\n- Show a clear Before/After, Us vs. Them, With vs. Without, or Old Way vs. New Way comparison\n- Split the visual into two contrasting sides\n- Use visual or textual elements to show the \"hard way\" vs. the \"better way\"\n- Make the contrast unmistakable even without reading text\n- Use color, structure, or layout to emphasize the difference\n- Show transformation or improvement that the product creates\n\n**IF NO recipe is selected or field is empty:**\n- Keep the style and approach similar to the original image description\n- Maintain the same visual language and messaging approach\n- Focus on clarity and brand consistency\n\nTASK:\n1. First, determine which creative recipe applies (or if none selected)\n2. Modify the original image description according to:\n   - The selected creative recipe methodology\n   - The User Instructions provided\n   - The ORIGINAL IMAGE DESCRIPTION\n   - Copy writting must be based on the company and copy writting instruccions. not based on the image provided\n3. Generate {{ $json.number_ads }} additional variants with modifications to:\n   - Color schemes and backgrounds\n   - Visual styling and composition\n   - Copy/text positioning and wording\n   - Character poses, UI layouts, or comparison elements\n   - Creative execution details\n\nRULES:\n- Keep the company name \"{{ $json.company_name }}\" consistent across all variants\n- Make sure copy writting is related to the company and inspiration provided in {{ $json['Provide an example of copy writting for inspiration'] }}\n- Apply BOTH the creative recipe methodology AND user instructions to ALL variants\n- Each variant must follow the same recipe but with distinct visual execution\n- Ensure descriptions are detailed enough for image generation\n- All variants should feel cohesive as part of the same ad campaign\n\nOUTPUT FORMAT (strict JSON):\n{\"variants\":[\"First variant following the recipe + user instructions\", \"Second variant with color/style changes\", \"Third variant with different composition\", \"Fourth variant with alternative styling\", \"Fifth variant with unique creative twist\"]}\n\n---\n\nEXAMPLE 1 - \"The metaphor bake\":\n{\"variants\":[\"A cheerful cartoon character with long hair and a beard running behind a dollar tied to a rod that comes from his back. The character is placed on a solid blue background, featuring the motivational text 'Don't let your gains run from you.' The finixhub text logo is positioned in the lower right corner.\", \"A cheerful cartoon character with long hair and a beard chasing a dollar on a fishing rod, set against a vibrant purple gradient background with subtle chart patterns. Bold white text reads 'Don't let your gains run from you.' The finixhub text logo appears in the lower right corner.\", \"A determined cartoon character with long hair and a beard running energetically after a glowing dollar bill attached to a fishing rod from his backpack. Orange sunset gradient background. Text in modern sans-serif font: 'Don't let your gains run from you.' The finixhub text logo in the lower right corner.\", \"A playful cartoon character with long hair and a beard sprinting behind a dollar symbol dangling from a rod on his back. Set on a teal solid background with geometric accents. White and yellow text states 'Don't let your gains run from you.' The finixhub text logo positioned in the lower right corner.\", \"A focused cartoon character with long hair and a beard in mid-run chasing a floating dollar on a fishing line. Deep navy blue background with subtle financial icons. Bold motivational text: 'Don't let your gains run from you.' The finixhub text logo in the lower right corner.\"]}\n\nEXAMPLE 2 - \"The pointer platter\":\n{\"variants\":[\"A clean finixhub dashboard interface on a gradient blue background showing real-time charts and financial data. Three white pill-shaped callouts with arrows point to key features: 'Real-time alerts' pointing to notification bell, 'AI insights' pointing to analysis panel, 'Custom dashboards' pointing to layout controls. Bold headline at top: 'Your trading command center.' The finixhub text logo in the lower right corner.\", \"A sleek finixhub mobile and desktop UI mockup on a purple gradient background. Four labeled arrows highlight: 'Live data' at the top chart, 'Smart signals' at the indicator panel, 'One-click trades' at the action button, and 'Risk management' at the portfolio section. Header text: 'Everything you need in one place.' The finixhub text logo in the lower right corner.\", \"A modern finixhub platform interface displayed on a dark navy background with subtle grid patterns. Three bright cyan callout boxes with connecting lines point to: 'Multi-exchange sync' at connection icons, 'Advanced analytics' at the metrics dashboard, 'Instant notifications' at the alert center. Tagline: 'Trade smarter, not harder.' The finixhub text logo in the lower right corner.\", \"A vibrant finixhub app interface on an orange-to-pink gradient background. Four white circular callouts with arrows highlight: 'Portfolio tracking' pointing to holdings view, 'Market scanner' pointing to opportunities list, 'Price alerts' pointing to notification settings, 'Performance metrics' pointing to analytics chart. Header: 'All your tools, unified.' The finixhub text logo in the lower right corner.\", \"A professional finixhub trading dashboard on a teal background with abstract financial shapes. Three rounded-rectangle callouts indicate: 'Technical indicators' at the chart tools, 'News feed' at the updates panel, 'Backtesting' at the strategy module. Bold text above: 'Professional trading made accessible.' The finixhub text logo in the lower right corner.\"]}\n\nEXAMPLE 3 - \"The comparison combo\":\n{\"variants\":[\"A split-screen comparison ad with 'BEFORE' on the left and 'AFTER' on the right. Left side shows chaos: multiple browser tabs, spreadsheets, calculators, sticky notes scattered on a cluttered desk in muted gray tones with text 'The old way: scattered tools, missed opportunities.' Right side shows calm: a single clean finixhub dashboard with organized charts and alerts in vibrant blue with text 'The finixhub way: everything unified, nothing missed.' The finixhub text logo in the lower right corner.\", \"A Before/After visual split vertically. Top half labeled 'WITHOUT finixhub' shows a stressed trader surrounded by multiple screens, papers, and coffee cups in dark, chaotic tones with caption 'Hours of manual analysis.' Bottom half labeled 'WITH finixhub' displays a relaxed person using one sleek interface with automated insights in bright, organized colors with caption 'Instant AI-powered insights.' The finixhub text logo in the lower right corner.\", \"A side-by-side comparison with 'OLD WAY' on left in red/orange warning colors showing a checklist of tedious tasks: 'Check 5 different platforms, Calculate indicators manually, Set alerts one by one, Track performance in Excel.' Right side 'NEW WAY' in green/blue success colors shows finixhub UI with text: 'One platform, Automated analysis, Smart alerts, Built-in tracking.' Bold header: 'Stop working harder. Start trading smarter.' The finixhub text logo in the lower right corner.\", \"A transformation visual with left panel 'THEN' showing fragmented puzzle pieces labeled with different trading tools in grayscale, representing disconnected workflow. Right panel 'NOW' shows those pieces perfectly connected forming the finixhub logo in full color, with text 'From fragmented to unified.' Main headline: 'Your complete trading system.' The finixhub text logo in the lower right corner.\", \"A comparison layout with two columns: 'THEM' on left shows generic trading platforms with limitations listed as red X marks: 'Delayed data X, Complex setup X, Hidden fees X' in muted colors. 'US' on right shows finixhub interface with green checkmarks: 'Real-time data ✓, Ready in minutes ✓, Transparent pricing ✓' in vibrant brand colors. Header text: 'Why traders switch to finixhub.' The finixhub text logo in the lower right corner.\"]}\n\n---\n\nGenerate the {{ $json.number_ads }} variants now based on the creative recipe \"{{ $json.ad_creative_recipe }}\":\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "textFormat": {
+            "textOptions": {
+              "type": "json_object"
+            }
+          }
+        }
+      },
+      "id": "5f0335e7-eacb-4925-a3d4-4ccf02ffea6c",
+      "name": "Create variants of the prompt",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        448,
+        384
+      ],
+      "typeVersion": 2,
+      "credentials": {
+        "openAiApi": {
+          "id": "vIpoPGRZP9Cj3XMB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4807c116-ed98-4a0e-8dba-aab1dd2ee971",
+              "name": "prompt",
+              "type": "string",
+              "value": "={{ $json['output[0].content[0].text.variants'] }}"
+            },
+            {
+              "id": "7ae3773a-9d5d-44c1-b9a1-0fe6fba7b816",
+              "name": "image",
+              "type": "string",
+              "value": "={{ $json.image_base64 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9631fb0c-422f-433c-9776-4321a50c9035",
+      "name": "Set variables for Ad generation",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        1104
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "url": "=https://api.kie.ai/api/v1/jobs/recordInfo?taskId={{ $('Submit Request to generate image').item.json.data.taskId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 16dd9c6b079b8955e46872ea19aec68e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "88a8b003-700f-4daa-8144-692e1b690e0a",
+      "name": "Get image url",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        32,
+        1808
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "97ef342b-d7a3-4c59-a27e-abb5a320c5d9",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        16,
+        1104
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "ac50759b-e2f3-4efd-a2af-f28b7d209b45",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.data.state }}",
+              "rightValue": "success"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a0589f69-9932-4a21-9b8d-27d135148b4c",
+      "name": "Check if image is ready",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        432,
+        1440
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/jobs/createTask",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "authorization",
+              "value": "Bearer 16dd9c6b079b8955e46872ea19aec68e"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"google/nano-banana\",\n  \"input\": {\n    \"prompt\": \"{{ $json.prompt }}\"\n  }\n}",
+        "options": {}
+      },
+      "id": "f1f6664a-24bd-44b6-b99b-22a2b2f4ac5a",
+      "name": "Submit Request to generate image",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        448,
+        1104
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.data?.resultJson ? JSON.parse($json.data.resultJson).resultUrls[0] : \"\" }}",
+        "options": {}
+      },
+      "id": "883affff-8bdb-450f-841a-58f5c112a810",
+      "name": "Download in n8n",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        208,
+        1808
+      ],
+      "typeVersion": 4.3
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "id": "bbaa58db-d168-41cb-86e9-4e5dbd35a03c",
+      "name": "Wait 10 seconds",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        16,
+        1456
+      ],
+      "webhookId": "734f5eab-47f0-46a4-acd5-bdfff5e64af4",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "url": "=https://api.kie.ai/api/v1/jobs/recordInfo?taskId={{ $('Submit Request to generate image').item.json.data.taskId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 16dd9c6b079b8955e46872ea19aec68e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d028f190-01d3-48bb-b8f5-01f2e8090eda",
+      "name": "Get Image status",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        224,
+        1456
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b5587a5c-63a0-4114-ab41-a424fc2816e2",
+              "name": "company_name",
+              "type": "string",
+              "value": "={{ $('Webhook').item.json.body.company_name }}"
+            },
+            {
+              "id": "92450d80-f491-4243-b3f4-3ed61535d8d7",
+              "name": "number_ads",
+              "type": "number",
+              "value": "={{ Math.min($('Webhook').item.json.body.number_ads || 1, 5) }}"
+            },
+            {
+              "id": "861ff63f-5848-4688-b004-c8bab10bf4cc",
+              "name": "ad_creative_recipe",
+              "type": "string",
+              "value": "={{ $('Webhook').item.json.body.ad_creative_recipe }}"
+            },
+            {
+              "id": "17dfc247-eb08-458e-9160-781fa2a81e20",
+              "name": "user_comments",
+              "type": "string",
+              "value": "={{ $('Webhook').item.json.body.user_description }}"
+            },
+            {
+              "id": "d1ea12df-0f96-4691-a736-bb2450e9b734",
+              "name": "image_description",
+              "type": "string",
+              "value": "={{ $json['0'].content[0].text }}"
+            },
+            {
+              "id": "73bf9615-5b8d-45e2-96e7-3cc7f68e8883",
+              "name": "Provide an example of copy writting for inspiration",
+              "type": "string",
+              "value": "={{ $('Webhook').item.json.body.copywriting_inspiration }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e36c754b-49a9-474e-b458-ebfdea6f20aa",
+      "name": "map form answers",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        256,
+        384
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output[0].content[0].text.variants",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "id": "032155a8-4652-4b18-92eb-698de070dd80",
+      "name": "Split Out variants",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        240,
+        736
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "d01b040a-f4e8-487c-8259-c00777539812",
+      "name": "Merge with image inspiration",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        464,
+        736
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ad-generator",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "81c4ce1b-8f3e-4c42-a0ea-6cded10c802d",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 2,
+      "webhookId": "ad-generator-webhook-001"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "img-b64-001",
+              "name": "image_base64",
+              "type": "string",
+              "value": "={{ $('Webhook').item.json.body.image_base64 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1d173198-1e88-4dff-a930-13332c40c9db",
+      "name": "Set image base64",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        16,
+        736
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"success\", \"images\": $items().map(item => { try { return JSON.parse(item.json.data.resultJson).resultUrls[0] } catch(e) { return item.json.url || null } }) } }}",
+        "options": {}
+      },
+      "id": "64ecbd39-1377-470a-9d29-b216c050011e",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        16,
+        2224
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "jsCode": "const base64 = $(\"Webhook\").item.json.body.image_base64;\nconst binaryData = await this.helpers.prepareBinaryData(\n  Buffer.from(base64, \"base64\"),\n  \"image.png\",\n  \"image/png\"\n);\nreturn [{ json: $(\"Webhook\").item.json, binary: { data: binaryData } }];"
+      },
+      "id": "cb7b2b0b-5506-44fd-bc43-2b5cf5dedb85",
+      "name": "Base64 to Binary",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        16,
+        192
+      ],
+      "typeVersion": 2
+    }
+  ],
+  "connections": {
+    "Describe ad selected": {
+      "main": [
+        [
+          {
+            "node": "map form answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create variants of the prompt": {
+      "main": [
+        [
+          {
+            "node": "Split Out variants",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set variables for Ad generation": {
+      "main": [
+        [
+          {
+            "node": "Submit Request to generate image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get image url": {
+      "main": [
+        [
+          {
+            "node": "Download in n8n",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set variables for Ad generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if image is ready": {
+      "main": [
+        [
+          {
+            "node": "Get image url",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 10 seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Request to generate image": {
+      "main": [
+        [
+          {
+            "node": "Wait 10 seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download in n8n": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 10 seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Image status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image status": {
+      "main": [
+        [
+          {
+            "node": "Check if image is ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "map form answers": {
+      "main": [
+        [
+          {
+            "node": "Create variants of the prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out variants": {
+      "main": [
+        [
+          {
+            "node": "Merge with image inspiration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge with image inspiration": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set image base64",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Base64 to Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set image base64": {
+      "main": [
+        [
+          {
+            "node": "Merge with image inspiration",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Base64 to Binary": {
+      "main": [
+        [
+          {
+            "node": "Describe ad selected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f5aff30089cafe6a5f866d83c6e9a256988334527f42206262821214754b85a4"
+  }
+}
